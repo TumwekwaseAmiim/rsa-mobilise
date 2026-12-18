@@ -1,0 +1,579 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#f5c400">
+
+  <title>RSA Mobilise | Admin Portal</title>
+
+  <meta name="description"
+    content="Restricted administration portal for Rwamwanja Students Association.">
+
+  <link rel="icon" href="assets/rsa-logo.webp">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+
+  <style>
+    :root {
+      --admin-yellow: #f5c400;
+      --admin-black: #171717;
+      --admin-muted: #777;
+      --admin-line: #e7e7e7;
+      --admin-bg: #f7f7f5;
+    }
+
+    body {
+      background: var(--admin-bg);
+      min-height: 100vh;
+    }
+
+    .admin-shell {
+      width: min(100% - 32px, 780px);
+      margin: 55px auto;
+    }
+
+    .admin-card {
+      background: #fff;
+      border: 1px solid var(--admin-line);
+      border-radius: 12px;
+      padding: 36px;
+      margin: 24px 0;
+      box-shadow: 0 12px 35px rgba(0,0,0,.045);
+    }
+
+    .admin-topline {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .security-dot {
+      width: 9px;
+      height: 9px;
+      background: #1c8b53;
+      border-radius: 50%;
+    }
+
+    .admin-card h1 {
+      font-size: clamp(27px, 5vw, 36px);
+      line-height: 1.2;
+      font-weight: 800;
+      color: var(--admin-black);
+      margin: 10px 0;
+    }
+
+    .admin-intro {
+      color: #626262;
+      font-size: 14px;
+      line-height: 1.8;
+      margin-bottom: 25px;
+    }
+
+    .security-notice {
+      background: #fff9df;
+      border-left: 4px solid var(--admin-yellow);
+      padding: 15px 17px;
+      margin: 22px 0;
+      font-size: 13px;
+      line-height: 1.7;
+      color: #51451a;
+    }
+
+    .admin-card label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #292929;
+      margin: 18px 0 7px;
+    }
+
+    .admin-card input,
+    .admin-card textarea {
+      display: block;
+      width: 100%;
+      padding: 13px 14px;
+      border: 1px solid #d8d8d8;
+      border-radius: 6px;
+      background: #fff;
+      font: inherit;
+      font-size: 14px;
+      color: #222;
+      outline: none;
+      transition: border-color .2s, box-shadow .2s;
+    }
+
+    .admin-card input:focus,
+    .admin-card textarea:focus {
+      border-color: #b18c00;
+      box-shadow: 0 0 0 3px rgba(245,196,0,.15);
+    }
+
+    .admin-card textarea {
+      min-height: 130px;
+      resize: vertical;
+    }
+
+    .admin-card button {
+      border: 0;
+      cursor: pointer;
+      font: inherit;
+      margin-top: 18px;
+    }
+
+    .admin-card button:disabled {
+      opacity: .6;
+      cursor: not-allowed;
+    }
+
+    .admin-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .admin-actions button {
+      margin-top: 20px;
+    }
+
+    .admin-note {
+      font-size: 12px;
+      color: var(--admin-muted);
+      line-height: 1.8;
+    }
+
+    .admin-status {
+      display: none;
+      padding: 12px 14px;
+      margin-top: 18px;
+      border-radius: 6px;
+      font-size: 13px;
+      line-height: 1.6;
+    }
+
+    .admin-status.show {
+      display: block;
+    }
+
+    .admin-status.error {
+      background: #fff0f0;
+      color: #a12626;
+    }
+
+    .admin-status.success {
+      background: #edf8f0;
+      color: #176a37;
+    }
+
+    .admin-status.info {
+      background: #eef5ff;
+      color: #174a83;
+    }
+
+    .dashboard-heading {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--admin-line);
+      padding-bottom: 18px;
+      margin-bottom: 22px;
+    }
+
+    .dashboard-heading h2 {
+      font-size: 22px;
+      margin: 0;
+    }
+
+    .admin-badge {
+      background: #e9f7ed;
+      color: #176a37;
+      padding: 6px 11px;
+      border-radius: 30px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+
+    .dashboard-section {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--admin-line);
+    }
+
+    .dashboard-section h3 {
+      font-size: 17px;
+      margin: 0 0 8px;
+    }
+
+    .dashboard-section p {
+      font-size: 13px;
+      line-height: 1.7;
+      color: #666;
+    }
+
+    #dashboard {
+      display: none;
+    }
+
+    .admin-footer {
+      text-align: center;
+      margin: 25px 0;
+    }
+
+    .admin-footer a {
+      color: #252525;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    @media(max-width: 600px) {
+      .admin-shell {
+        margin: 30px auto;
+      }
+
+      .admin-card {
+        padding: 23px 19px;
+      }
+    }
+
+    .visitor-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+    .visitor-stats>div{background:#fff9df;border:1px solid #f0e3a8;border-radius:9px;padding:16px}
+    .visitor-stats strong{display:block;font-size:27px;line-height:1.2;color:#171717}
+    .visitor-stats span{display:block;margin-top:6px;font-size:11px;color:#68604a;font-weight:700}
+    .exclude-option{display:flex!important;align-items:center;gap:9px;margin:15px 0!important}
+    .exclude-option input{width:auto!important}
+    .admin-comments{display:grid;gap:12px;margin:14px 0}
+    .admin-comment{border:1px solid #e7e7e7;border-radius:8px;padding:14px;background:#fff}
+    .admin-comment p{white-space:pre-wrap;overflow-wrap:anywhere}
+    .admin-comment-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+    .admin-comment-actions{display:flex;gap:8px;flex-wrap:wrap}
+    .admin-comment-actions button{margin-top:8px!important}
+    .admin-comment .reject{background:#fff0f0;color:#9b2424;border:1px solid #e8caca}
+    .comment-admin-summary{font-size:13px;font-weight:700;color:#51451a}
+    @media(max-width:520px){.visitor-stats{grid-template-columns:1fr}.visitor-stats>div{padding:12px}}
+
+
+    .admin-install-card {
+      background: #fffdf2;
+      border: 1px solid #f0e3a8;
+      border-radius: 10px;
+      padding: 18px;
+    }
+    #installAppBtn {
+      min-height: 44px;
+    }
+    #installAppHelp {
+      margin-top: 10px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- HEADER -->
+  <header class="topbar">
+
+    <a class="brand" href="index.html">
+      <img src="assets/rsa-logo.webp" alt="RSA logo">
+
+      <span>
+        <b>RWAMWANJA STUDENTS</b>
+        <small>ADMIN PORTAL</small>
+      </span>
+    </a>
+
+    <a class="nav-cta" href="index.html">
+      View public website
+    </a>
+
+  </header>
+
+
+  <!-- ADMIN MAIN -->
+  <main class="admin-shell">
+
+    <section class="admin-card">
+
+      <div class="admin-topline">
+        <span class="security-dot"></span>
+        <p class="eyebrow">AUTHORISED ACCESS ONLY</p>
+      </div>
+
+      <h1>RSA Mobilise Admin</h1>
+
+      <p class="admin-intro">
+        Welcome to the administration portal of Rwamwanja
+        Students Association. Sign in using an authorised
+        Firebase administrator account to manage permitted
+        public communications and association content.
+      </p>
+
+
+      <!-- SECURITY NOTICE -->
+      <div class="security-notice">
+        <strong>Security notice</strong><br>
+        This is a restricted administrative area.
+        Administrative write access requires a verified
+        Firebase custom claim <code>admin: true</code>.
+        Public registration is disabled.
+      </div>
+
+
+      <!-- LOGIN -->
+      <div id="login">
+
+        <h2>Administrator sign in</h2>
+
+        <p class="admin-note">
+          Enter the credentials of your authorised account.
+        </p>
+
+        <form id="loginForm">
+
+          <label for="email">Email address</label>
+
+          <input
+            id="email"
+            name="email"
+            type="email"
+            autocomplete="username"
+            placeholder="Enter administrator email"
+            required
+          >
+
+          <label for="password">Password</label>
+
+          <input
+            id="password"
+            name="password"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Enter your password"
+            required
+          >
+
+          <div class="admin-actions">
+
+            <button
+              class="btn primary"
+              type="submit"
+              id="loginBtn"
+            >
+              Sign in securely
+            </button>
+
+          </div>
+
+        </form>
+
+      </div>
+
+
+      <!-- DASHBOARD -->
+      <div id="dashboard">
+
+        <div class="dashboard-heading">
+
+          <div>
+            <h2>Admin Dashboard</h2>
+            <p class="admin-note" id="who"></p>
+          </div>
+
+          <span class="admin-badge">
+            AUTHORISED ADMIN
+          </span>
+
+        </div>
+
+
+
+        <!-- ADMIN-ONLY PWA INSTALLATION -->
+        <div class="dashboard-section admin-install-card" id="adminInstallSection">
+          <h3>Install RSA Mobilise on this device</h3>
+          <p>Install the Association website as an app for quick access. This option is shown only inside the administrator dashboard after successful sign-in.</p>
+          <div class="admin-actions">
+            <button class="btn primary" type="button" id="installAppBtn">
+              Install RSA Mobilise
+            </button>
+          </div>
+          <p class="admin-note" id="installAppHelp" role="status" aria-live="polite">
+            Checking browser installation support…
+          </p>
+        </div>
+
+        <!-- VISITOR ANALYTICS -->
+        <div class="dashboard-section">
+          <h3>Website visitors</h3>
+          <p>Approximate browser visits recorded by RSA Mobilise. One browser is counted once per day. No IP addresses are collected.</p>
+          <div class="visitor-stats">
+            <div><strong id="totalVisits">—</strong><span>Total visits</span></div>
+            <div><strong id="uniqueVisitors">—</strong><span>Approx. unique browsers</span></div>
+            <div><strong id="todayVisits">—</strong><span>Today's visits</span></div>
+          </div>
+          <label class="exclude-option">
+            <input type="checkbox" id="excludeMyVisits" checked>
+            Exclude this browser from visitor statistics
+          </label>
+          <p class="admin-note">This setting applies to this browser only. It does not remove visits already recorded.</p>
+          <button class="btn outline" type="button" id="refreshStatsBtn">Refresh statistics</button>
+        </div>
+
+        <!-- COMMENT MODERATION -->
+        <div class="dashboard-section">
+          <h3>Community comments</h3>
+          <p>Review comments submitted by visitors. Only approved comments appear on the public website.</p>
+          <div class="comment-admin-summary" id="commentSummary">Loading comment submissions…</div>
+          <div id="adminComments" class="admin-comments">
+            <p class="admin-note">Comment submissions will appear here.</p>
+          </div>
+          <button class="btn outline" type="button" id="refreshCommentsBtn">Refresh comments</button>
+        </div>
+
+        <!-- ANNOUNCEMENTS -->
+        <div class="dashboard-section">
+
+          <h3>Public announcements</h3>
+
+          <p>
+            Publish an announcement for visitors to the
+            RSA Mobilise public website.
+          </p>
+
+          <form id="announcementForm">
+
+            <label for="announcement">
+              Announcement message
+            </label>
+
+            <textarea
+              id="announcement"
+              name="announcement"
+              maxlength="1000"
+              placeholder="Write an announcement for the RSA community..."
+            ></textarea>
+
+            <p class="admin-note">
+              Maximum 1,000 characters. Please review
+              the announcement before publishing.
+            </p>
+
+            <button
+              class="btn primary"
+              type="submit"
+              id="saveBtn"
+            >
+              Publish announcement
+            </button>
+
+          </form>
+
+        </div>
+
+
+        <!-- CAMPAIGN MANAGEMENT STATUS -->
+        <div class="dashboard-section">
+
+          <h3>Campaign management</h3>
+
+          <p>
+            Campaign dates, programme details and countdown
+            remain configured in the reviewed project source
+            until the campaign-management module is connected.
+          </p>
+
+          <p class="admin-note">
+            Do not make unreviewed changes to published
+            campaign information.
+          </p>
+
+        </div>
+
+
+        <!-- MEDIA MANAGEMENT STATUS -->
+        <div class="dashboard-section">
+
+          <h3>Media and gallery</h3>
+
+          <p>
+            Photograph uploads, gallery captions and media
+            album management will be enabled when the
+            corresponding administration module is connected.
+          </p>
+
+        </div>
+
+
+        <!-- LOGOUT -->
+        <div class="admin-actions">
+
+          <button
+            class="btn outline"
+            type="button"
+            id="logoutBtn"
+          >
+            Sign out
+          </button>
+
+        </div>
+
+      </div>
+
+
+      <!-- STATUS FEEDBACK -->
+      <p
+        class="admin-status"
+        id="status"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+    </section>
+
+
+    <!-- PUBLIC CONTACT -->
+    <div class="admin-footer">
+
+      <p class="admin-note">
+        Public contact displayed on the website:
+      </p>
+
+      <strong>RSA President Kasasira Kenneth</strong>
+
+      <p>
+        <a href="tel:+256788336211">
+          +256 788 336211
+        </a>
+      </p>
+
+    </div>
+
+
+    <!-- FOOTER NOTE -->
+    <p class="admin-note" style="text-align:center">
+
+      RSA Mobilise · Share Ideas. Inspire One Another. Learn Together. Make a Difference.
+
+      <br><br>
+
+      Designed & Developed by
+      <strong>Eng. Amiim Tumwekwase</strong>
+
+      <br>
+
+      Software Engineer | Digital Solutions Developer
+
+    </p>
+
+  </main>
+
+
+  <!-- FIREBASE ADMIN MODULE -->
+  <script type="module" src="admin.js"></script>
+  <script type="module" src="admin-install.js"></script>
+
+</body>
+</html>

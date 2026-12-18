@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "Rwamwanja Students Association \u2014 RSA Mobilise",
+  "short_name": "RSA Mobilise",
+  "description": "Share Ideas. Inspire One Another. Learn Together. Make a Difference.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbfaf6",
+  "theme_color": "#f5c400",
+  "icons": [
+    {
+      "src": "assets/rsa-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/rsa-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
