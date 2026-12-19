@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rsa-mobilise-v11-midnight-countdown';
+const CACHE_NAME = 'rsa-mobilise-v13-live-countdown';
 const APP_SHELL = [
   './',
   './index.html',

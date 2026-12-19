@@ -8,7 +8,7 @@ Visitor statistics · Community comments · PWA · Reveals
 
 const $ = id => document.getElementById(id);
 
-/* AGM COUNTDOWN — Kampala calendar stages, 30 DECEMBER 2026, 09:00 EAT */
+/* AGM COUNTDOWN — live countdown to 30 DECEMBER 2026, 09:00 EAT */
 const AGM_DATE = new Date('2026-12-30T09:00:00+03:00').getTime();
 function kampalaDateParts(date = new Date()) {
   const parts = new Intl.DateTimeFormat('en-GB', {
@@ -22,24 +22,16 @@ function updateCountdown() {
   const p = kampalaDateParts(now);
   const today = Date.UTC(p.year, p.month - 1, p.day);
   const eventDay = Date.UTC(2026, 11, 30);
-  const daysLeft = Math.max(0, Math.round((eventDay - today) / 86400000));
+  const calendarDaysLeft = Math.max(0, Math.round((eventDay - today) / 86400000));
   const status = $('countdownStatus');
   const ids = ['days', 'hours', 'minutes', 'seconds'];
-
-  // Before AGM day, show calendar days remaining. The value changes at
-  // Kampala midnight; hours/minutes/seconds stay at zero for clarity.
-  let values = [daysLeft, 0, 0, 0];
-
-  // On 30 December, switch to a live countdown from midnight to 9:00 AM.
-  if (daysLeft === 0 && now.getTime() < AGM_DATE) {
-    const remaining = AGM_DATE - now.getTime();
-    values = [
-      0,
-      Math.floor(remaining / 3600000),
-      Math.floor((remaining % 3600000) / 60000),
-      Math.floor((remaining % 60000) / 1000)
-    ];
-  }
+  const remaining = Math.max(0, AGM_DATE - now.getTime());
+  const values = now.getTime() >= AGM_DATE ? [0, 0, 0, 0] : [
+    Math.floor(remaining / 86400000),
+    Math.floor((remaining % 86400000) / 3600000),
+    Math.floor((remaining % 3600000) / 60000),
+    Math.floor((remaining % 60000) / 1000)
+  ];
 
   ids.forEach((id, i) => {
     if ($(id)) $(id).textContent = String(values[i]).padStart(2, '0');
@@ -50,20 +42,20 @@ function updateCountdown() {
   if (now.getTime() >= AGM_DATE) {
     status.textContent = 'AGM IS NOW! The RSA AGM 2026 is officially underway.';
     status.classList.add('now');
-  } else if (daysLeft === 0) {
+  } else if (calendarDaysLeft === 0) {
     status.textContent = 'AGM TODAY! The meeting begins at 9:00 AM. Let us get ready!';
-  } else if (daysLeft === 1) {
+  } else if (calendarDaysLeft === 1) {
     status.textContent = 'TOMORROW IS THE DAY! Get ready for the RSA AGM 2026.';
-  } else if (daysLeft >= 2 && daysLeft <= 5) {
+  } else if (calendarDaysLeft >= 2 && calendarDaysLeft <= 5) {
     const daily = {
       5: 'Students and graduates, your participation matters. Come together and contribute to our community.',
       4: 'Every inspiration matters. Your ideas and experiences can inspire positive change.',
       3: 'Share ideas and experiences. Let us learn from one another.',
       2: 'Love of our area brings us together. Let us show it through participation and meaningful contributions.'
     };
-    status.textContent = daily[daysLeft];
+    status.textContent = daily[calendarDaysLeft];
   } else {
-    status.textContent = 'Students should arrive at Nyumbani Social Hall by 9:00 AM. Days remaining update at midnight Uganda time.';
+    status.textContent = 'Students should arrive at Nyumbani Social Hall by 9:00 AM. The countdown updates every second.';
   }
 }
 updateCountdown();
