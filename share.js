@@ -10,9 +10,9 @@
 
   const cards = {
     5: {
-      headline: '5 DAYS TO GO', theme: 'STUDENTS & GRADUATES',
-      title: 'Students & Graduates: Your Participation Matters',
-      body: 'Students and graduates, your participation matters. Come together, connect and contribute to the development of our community.',
+      headline: '5 DAYS TO GO', theme: 'CAREER GUIDANCE',
+      title: 'Students Inspired by Graduates',
+      body: 'Guidance today. Inspiration for tomorrow.',
       image: `${ASSET}day-5-students-graduates.webp`, layout: 0
     },
     4: {
@@ -69,13 +69,25 @@
   }
 
   function countdownText() {
-    const ms = Math.max(0, AGM_TIME - Date.now());
-    if (ms === 0) return 'AGM IS NOW! The RSA AGM 2026 is officially underway.';
-    const days = Math.floor(ms / 86400000);
-    const hours = Math.floor(ms % 86400000 / 3600000);
-    const minutes = Math.floor(ms % 3600000 / 60000);
-    const seconds = Math.floor(ms % 60000 / 1000);
-    return `Countdown: ${days} days, ${hours} hours, ${minutes} minutes and ${seconds} seconds remaining.`;
+    const now = new Date();
+    const p = kampalaParts(now);
+    const today = Date.UTC(p.year, p.month - 1, p.day);
+    const eventDay = Date.UTC(AGM_DATE.year, AGM_DATE.month - 1, AGM_DATE.day);
+    const daysLeft = Math.max(0, Math.round((eventDay - today) / 86400000));
+
+    if (now.getTime() >= AGM_TIME) {
+      return 'AGM IS NOW! The RSA AGM 2026 is officially underway.';
+    }
+
+    if (daysLeft > 0) {
+      return `Countdown: ${daysLeft} ${daysLeft === 1 ? 'day' : 'days'} remaining.`;
+    }
+
+    const ms = AGM_TIME - now.getTime();
+    const hours = Math.floor(ms / 3600000);
+    const minutes = Math.floor((ms % 3600000) / 60000);
+    const seconds = Math.floor((ms % 60000) / 1000);
+    return `AGM TODAY! Starts in ${hours} hours, ${minutes} minutes and ${seconds} seconds.`;
   }
 
   function invitationText(stage = getStage()) {
