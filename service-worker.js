@@ -1,4 +1,4 @@
-const CACHE_NAME = 'rsa-mobilise-v13';
+const CACHE_NAME = 'rsa-mobilise-v10-agm-daily-cards';
 const APP_SHELL = [
   './',
   './index.html',
@@ -10,8 +10,15 @@ const APP_SHELL = [
   './assets/rsa-icon-192.png',
   './assets/rsa-icon-512.png',
   './assets/rsa-agm-share-card.jpg',
-  './assets/previous-agms/fk2.jpg',
-  './assets/tree-planting/20240730_0622_0573.jpg'
+  './assets/agm-countdown/day-5-students-graduates.webp',
+  './assets/agm-countdown/day-4-community-meeting.webp',
+  './assets/agm-countdown/day-3-inspiration.webp',
+  './assets/agm-countdown/day-2-discussion.webp',
+  './assets/agm-countdown/day-1-voices.webp',
+  './assets/agm-countdown/community-flag.webp',
+  './assets/agm-countdown/community-learning.webp',
+  './assets/agm-countdown/agm-day-amiim.webp',
+  './assets/previous-agms/fk2.jpg'
 ];
 
 self.addEventListener('install', event => {

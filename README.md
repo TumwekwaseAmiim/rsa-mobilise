@@ -106,3 +106,16 @@ The top navigation Share button creates a fresh AGM invitation image at the mome
 On supported mobile browsers, the image and invitation text are sent through the native share sheet. If image-file sharing is unavailable, the feature falls back to sharing the written invitation and links. A shared image is a snapshot at the moment of sharing; the live countdown on the website itself continues updating every second.
 
 The official slogan throughout the public website and admin portal is: **Share Ideas. Inspire One Another. Learn Together. Make a Difference. ❤️**
+
+
+## Daily RSA AGM countdown sharing cards
+The Share button generates a different downloadable/shareable JPG card for each calendar day in the final five days before the AGM. The schedule is calculated using the `Africa/Kampala` time zone, independent of the visitor device time zone:
+- 25 December: 5 days to go — students and graduates' participation.
+- 26 December: 4 days to go — every inspiration matters.
+- 27 December: 3 days to go — share ideas and experiences.
+- 28 December: 2 days to go — love of our area.
+- 29 December: 1 day to go — tomorrow, we make our voices heard.
+- 30 December from 12:00 AM: AGM TODAY, with the supplied conference-room photograph.
+- 30 December from 9:00 AM: AGM IS NOW, retaining the same photograph.
+
+The developer credit, `Digital Platform Updates by Eng. Amiim Tumwekwase.`, appears only on the 30 December AGM-day card. Before the final five days, the Share button uses the existing general AGM invitation poster. The four countdown boxes remain in place and count down to 9:00 AM.

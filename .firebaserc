@@ -1,5 +1,7 @@
 {
   "projects": {
-    "default": "rwamwanja-students-association"
-  }
+    "default": "rsa-digital-platform"
+  },
+  "targets": {},
+  "etags": {}
 }
