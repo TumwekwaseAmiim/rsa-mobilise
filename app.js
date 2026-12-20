@@ -307,9 +307,19 @@ initialisePublicFirebase();
 /* PWA SERVICE WORKER */
 if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js')
-      .then(reg => console.log('RSA service worker registered:', reg.scope))
-      .catch(error => console.warn('RSA service worker registration failed:', error));
+    navigator.serviceWorker.register('./service-worker.js', {
+      updateViaCache: 'none'
+    })
+      .then(reg => {
+        console.log('RSA service worker registered:', reg.scope);
+        // Check for a new deployment whenever the app opens.
+        reg.update().catch(error =>
+          console.warn('RSA service worker update check failed:', error)
+        );
+      })
+      .catch(error =>
+        console.warn('RSA service worker registration failed:', error)
+      );
   });
 }
 

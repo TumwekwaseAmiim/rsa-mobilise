@@ -1,4 +1,6 @@
-const CACHE_NAME = 'rsa-mobilise-v13-live-countdown';
+/* RSA Mobilise service worker — v14 freshness + offline support */
+const CACHE_NAME = 'rsa-mobilise-v14-final-20261220';
+
 const APP_SHELL = [
   './',
   './index.html',
@@ -24,7 +26,12 @@ const APP_SHELL = [
 self.addEventListener('install', event => {
   event.waitUntil((async () => {
     const cache = await caches.open(CACHE_NAME);
-    await cache.addAll(APP_SHELL);
+    try {
+      await cache.addAll(APP_SHELL);
+    } catch (error) {
+      // Keep installation possible if an optional shell image is unavailable.
+      console.warn('RSA app-shell precache was partial:', error);
+    }
     await self.skipWaiting();
   })());
 });
@@ -32,7 +39,11 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key !== CACHE_NAME).map(key => caches.delete(key)));
+    await Promise.all(
+      keys
+        .filter(key => key.startsWith('rsa-mobilise-') && key !== CACHE_NAME)
+        .map(key => caches.delete(key))
+    );
     await self.clients.claim();
   })());
 });
@@ -43,38 +54,62 @@ self.addEventListener('fetch', event => {
 
   if (request.method !== 'GET' || url.origin !== self.location.origin) return;
 
-  // Always try the network first for page navigation so users do not get
-  // trapped on a stale cached index page after a deployment.
-  if (request.mode === 'navigate') {
+  const isNavigation = request.mode === 'navigate';
+  const isFreshCode =
+    /\.(?:html|css|js|webmanifest)$/i.test(url.pathname);
+
+  // Always check the network first for pages and code.
+  // This prevents old HTML/CSS/JS from hiding a new deployment.
+  if (isNavigation || isFreshCode) {
     event.respondWith((async () => {
       try {
-        const response = await fetch(request);
+        const response = await fetch(request, { cache: 'no-store' });
+
         if (response && response.ok) {
           const cache = await caches.open(CACHE_NAME);
-          cache.put('./index.html', response.clone()).catch(() => {});
+          const key = isNavigation ? './index.html' : request;
+          cache.put(key, response.clone()).catch(() => {});
         }
+
         return response;
       } catch (error) {
-        const cached = await caches.match('./index.html');
+        const cached = await caches.match(
+          isNavigation ? './index.html' : request
+        );
+
         if (cached) return cached;
-        return new Response('RSA Mobilise is temporarily unavailable offline. Please reconnect and try again.', {
-          status: 503,
-          headers: {'Content-Type': 'text/plain; charset=utf-8'}
+
+        if (isNavigation) {
+          return new Response(
+            'RSA Mobilise is temporarily unavailable offline. Please reconnect and try again.',
+            {
+              status: 503,
+              headers: { 'Content-Type': 'text/plain; charset=utf-8' }
+            }
+          );
+        }
+
+        return new Response('This resource is unavailable offline.', {
+          status: 503
         });
       }
     })());
+
     return;
   }
 
-  // Cache-first for same-origin static assets, then update from network.
+  // Cache-first for images and other static media, with network fallback.
   event.respondWith((async () => {
     const cached = await caches.match(request);
     if (cached) return cached;
+
     const response = await fetch(request);
+
     if (response && response.ok) {
       const cache = await caches.open(CACHE_NAME);
       cache.put(request, response.clone()).catch(() => {});
     }
+
     return response;
   })());
 });

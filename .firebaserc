@@ -1,7 +1,15 @@
 {
   "projects": {
-    "default": "rsa-digital-platform"
+    "default": "rwamwanja-students-association"
   },
-  "targets": {},
+  "targets": {
+    "rwamwanja-students-association": {
+      "hosting": {
+        "mobilise": [
+          "rwamwanja-students-association-1793e"
+        ]
+      }
+    }
+  },
   "etags": {}
 }

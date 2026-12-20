@@ -1797,3 +1797,249 @@ footer {
 }
 .topbar .share-site-btn:active { transform: scale(.97); }
 .topbar .share-site-btn:disabled { opacity: .75; cursor: progress; }
+
+
+/* =========================================
+   RSA MOBILISE — ANIMATED SHARE BUTTON
+   ========================================= */
+
+.topbar .share-site-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    min-height: 58px;
+    min-width: 150px;
+    padding: 12px 20px;
+    border: 2px solid #17191D;
+    border-radius: 17px;
+    background: #F5C400;
+    color: #17191D;
+    font-size: 17px;
+    font-weight: 800;
+    cursor: pointer;
+    overflow: visible;
+    box-shadow: 0 5px 0 #17191D;
+    animation: rsaSharePulse 2s ease-in-out infinite;
+    transition: transform .2s ease, box-shadow .2s ease;
+    z-index: 5;
+}
+
+/* Hide original arrow and label */
+.topbar .share-site-btn span {
+    display: none !important;
+}
+
+/* Dancing pointing finger */
+.topbar .share-site-btn::before {
+    content: "👆";
+    display: inline-block;
+    font-size: 25px;
+    animation: rsaFingerDance .8s ease-in-out infinite;
+}
+
+/* Attractive invitation text */
+.topbar .share-site-btn::after {
+    content: "TAP TO SHARE";
+    display: inline-block;
+    font-size: 15px;
+    font-weight: 900;
+    letter-spacing: .3px;
+}
+
+/* Gentle button movement */
+@keyframes rsaSharePulse {
+    0%, 100% {
+        transform: translateY(0) scale(1);
+        box-shadow: 0 5px 0 #17191D,
+                    0 0 0 0 rgba(245,196,0,.35);
+    }
+
+    50% {
+        transform: translateY(-3px) scale(1.035);
+        box-shadow: 0 7px 0 #17191D,
+                    0 0 16px 5px rgba(245,196,0,.4);
+    }
+}
+
+/* Finger bouncing and pointing */
+@keyframes rsaFingerDance {
+    0%, 100% {
+        transform: translateY(0) rotate(-8deg);
+    }
+
+    50% {
+        transform: translateY(-7px) rotate(8deg);
+    }
+}
+
+/* Mouse interaction */
+.topbar .share-site-btn:hover {
+    background: #17191D;
+    color: #F5C400;
+    transform: translateY(-3px);
+}
+
+.topbar .share-site-btn:active {
+    transform: translateY(2px) scale(.97);
+    box-shadow: 0 2px 0 #17191D;
+}
+
+/* While preparing the sharing card */
+.topbar .share-site-btn:disabled {
+    opacity: .75;
+    cursor: wait;
+    animation: none;
+}
+
+/* Mobile display */
+@media (max-width: 600px) {
+    .topbar .share-site-btn {
+        min-width: 145px;
+        min-height: 55px;
+        padding: 10px 13px;
+        gap: 7px;
+        border-radius: 15px;
+    }
+
+    .topbar .share-site-btn::before {
+        font-size: 23px;
+    }
+
+    .topbar .share-site-btn::after {
+        content: "TAP TO SHARE";
+        font-size: 13px;
+    }
+}
+
+/* Respect reduced-motion accessibility settings */
+@media (prefers-reduced-motion: reduce) {
+    .topbar .share-site-btn,
+    .topbar .share-site-btn::before {
+        animation: none !important;
+    }
+}
+
+
+
+/* =========================================================
+   RSA MOBILISE — FINAL SHARE CTA + MOBILE HEADER OVERRIDES
+   This block intentionally overrides earlier share styles.
+   ========================================================= */
+
+.topbar .share-site-btn {
+  position: relative !important;
+  display: inline-flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 8px !important;
+  min-width: 148px !important;
+  min-height: 54px !important;
+  padding: 10px 15px !important;
+  overflow: visible !important;
+  border: 2px solid #17191d !important;
+  border-radius: 16px !important;
+  background: #f5c400 !important;
+  color: #17191d !important;
+  font: 900 13px/1.1 Manrope, Arial, sans-serif !important;
+  white-space: nowrap !important;
+  box-shadow: 0 4px 0 #17191d, 0 7px 18px rgba(23,25,29,.16) !important;
+  animation: rsa-final-share-pulse 2s ease-in-out infinite !important;
+  transform-origin: center !important;
+  z-index: 120 !important;
+  cursor: pointer !important;
+  touch-action: manipulation !important;
+  -webkit-tap-highlight-color: rgba(245,196,0,.25) !important;
+}
+
+/* Hide the original arrow and Share label; the button remains accessible
+   through its aria-label in index.html. */
+.topbar .share-site-btn > span {
+  display: none !important;
+}
+
+.topbar .share-site-btn::before {
+  content: "👆" !important;
+  display: inline-block !important;
+  font-size: 23px !important;
+  line-height: 1 !important;
+  animation: rsa-final-finger 850ms ease-in-out infinite !important;
+}
+
+.topbar .share-site-btn::after {
+  content: "SHARE & INVITE" !important;
+  display: inline-block !important;
+  font-size: 12px !important;
+  font-weight: 900 !important;
+  letter-spacing: .025em !important;
+}
+
+.topbar .share-site-btn:hover {
+  background: #17191d !important;
+  color: #f5c400 !important;
+  transform: translateY(-2px) !important;
+}
+
+.topbar .share-site-btn:active {
+  transform: translateY(2px) scale(.97) !important;
+  box-shadow: 0 1px 0 #17191d !important;
+}
+
+.topbar .share-site-btn:disabled {
+  opacity: .72 !important;
+  cursor: wait !important;
+  animation: none !important;
+}
+
+@keyframes rsa-final-share-pulse {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+    box-shadow: 0 4px 0 #17191d, 0 7px 18px rgba(23,25,29,.16);
+  }
+  50% {
+    transform: translateY(-3px) scale(1.025);
+    box-shadow: 0 6px 0 #17191d, 0 8px 22px rgba(245,196,0,.55);
+  }
+}
+
+@keyframes rsa-final-finger {
+  0%, 100% { transform: translateY(0) rotate(-8deg); }
+  50% { transform: translateY(-6px) rotate(8deg); }
+}
+
+@media (max-width: 600px) {
+  .topbar .share-site-btn {
+    min-width: 132px !important;
+    min-height: 52px !important;
+    padding: 9px 10px !important;
+    gap: 5px !important;
+    border-radius: 15px !important;
+  }
+  .topbar .share-site-btn::before {
+    font-size: 21px !important;
+  }
+  .topbar .share-site-btn::after {
+    content: "TAP TO SHARE" !important;
+    font-size: 11px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  .topbar .share-site-btn {
+    min-width: 112px !important;
+    min-height: 48px !important;
+    padding: 8px !important;
+  }
+  .topbar .share-site-btn::after {
+    font-size: 10px !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .topbar .share-site-btn,
+  .topbar .share-site-btn::before {
+    animation: none !important;
+  }
+}
