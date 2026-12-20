@@ -304,24 +304,39 @@ async function setupCommentForm(db, fs) {
 
 initialisePublicFirebase();
 
-/* PWA SERVICE WORKER */
-if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-  window.addEventListener('load', () => {
-    navigator.serviceWorker.register('./service-worker.js', {
-      updateViaCache: 'none'
-    })
-      .then(reg => {
-        console.log('RSA service worker registered:', reg.scope);
-        // Check for a new deployment whenever the app opens.
-        reg.update().catch(error =>
-          console.warn('RSA service worker update check failed:', error)
-        );
-      })
-      .catch(error =>
-        console.warn('RSA service worker registration failed:', error)
+
+/* PWA SERVICE WORKER — AUTOMATIC UPDATES */
+if ('serviceWorker' in navigator && location.protocol === 'https:') {
+  let refreshing = false;
+
+  navigator.serviceWorker.addEventListener('controllerchange', () => {
+    if (refreshing) return;
+    refreshing = true;
+    window.location.reload();
+  });
+
+  window.addEventListener('load', async () => {
+    try {
+      const registration = await navigator.serviceWorker.register(
+        './service-worker.js',
+        { scope: './', updateViaCache: 'none' }
       );
+
+      console.log('RSA service worker registered:', registration.scope);
+
+      await registration.update();
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.visibilityState === 'visible') {
+          registration.update().catch(console.warn);
+        }
+      });
+    } catch (error) {
+      console.error('RSA service worker update failed:', error);
+    }
   });
 }
+
 
 /* SCROLL REVEAL */
 const revealTargets = document.querySelectorAll([

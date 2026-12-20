@@ -1,5 +1,5 @@
-/* RSA Mobilise service worker — v14 freshness + offline support */
-const CACHE_NAME = 'rsa-mobilise-v14-final-20261220';
+/* RSA Mobilise service worker — v15 automatic updates + offline support */
+const CACHE_NAME = 'rsa-mobilise-v15-auto-update-20261220';
 
 const APP_SHELL = [
   './',
