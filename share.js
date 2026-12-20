@@ -1,6 +1,6 @@
 /* RSA Mobilise — daily AGM countdown cards and invitation sharing. */
 (() => {
-  const SITE_URL = 'https://rwamwanja-students-association.web.app/';
+  const SITE_URL = 'https://rwamwanja-students-association-1793e.web.app/';
   const AGM_URL = `${SITE_URL}#agm`;
   const POSTER_URL = new URL('assets/rsa-agm-share-card.jpg', document.baseURI).href;
   const AGM_DATE = { year: 2026, month: 12, day: 30 };
