@@ -304,7 +304,6 @@ async function setupCommentForm(db, fs) {
 
 initialisePublicFirebase();
 
-
 /* PWA SERVICE WORKER — AUTOMATIC UPDATES */
 if ('serviceWorker' in navigator && location.protocol === 'https:') {
   let refreshing = false;
@@ -321,11 +320,8 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
         './service-worker.js',
         { scope: './', updateViaCache: 'none' }
       );
-
       console.log('RSA service worker registered:', registration.scope);
-
       await registration.update();
-
       document.addEventListener('visibilitychange', () => {
         if (document.visibilityState === 'visible') {
           registration.update().catch(console.warn);
@@ -336,7 +332,6 @@ if ('serviceWorker' in navigator && location.protocol === 'https:') {
     }
   });
 }
-
 
 /* SCROLL REVEAL */
 const revealTargets = document.querySelectorAll([

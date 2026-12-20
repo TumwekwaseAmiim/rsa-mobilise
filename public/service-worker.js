@@ -20,7 +20,7 @@ const APP_SHELL = [
   './assets/agm-countdown/community-flag.webp',
   './assets/agm-countdown/community-learning.webp',
   './assets/agm-countdown/agm-day-amiim.webp',
-  './assets/previous-agms/fk2.jpg'
+  './assets/rsa-community-vibes.webp'
 ];
 
 self.addEventListener('install', event => {
