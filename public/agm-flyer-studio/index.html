@@ -1,0 +1,18 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RSA AGM Flyer Studio</title><link rel="stylesheet" href="styles.css"></head><body>
+<header><div><small>RWAMWANJA STUDENTS ASSOCIATION</small><h1>AGM Flyer Studio</h1><p>Modern editable flyer · HD export · Reusable project</p></div><nav><button id="save">Save project</button><button id="loadBtn">Load project</button><input id="loadFile" type="file" accept="application/json" hidden><button id="jpg" class="gold">Export HD JPG</button><button id="png">Export HD PNG</button></nav></header>
+<main><aside>
+<h2>Event details</h2>
+<label>Association name<input id="association" value="RWAMWANJA STUDENTS ASSOCIATION"></label>
+<div class="pair"><label>Day<input id="day" value="30th"></label><label>Month<input id="month" value="DECEMBER"></label></div>
+<label>Year<input id="year" value="2026"></label><label>Main title<input id="title" value="ANNUAL GENERAL MEETING"></label>
+<label>Invitation headline<input id="invite" value="YOU ARE INVITED!"></label><label>Invitation audience<input id="audience" value="ALL KIBALE EAST STUDENTS"></label>
+<h2>Programme</h2>
+<label>Activity 1<input id="p1" value="Annual General Meeting"></label><label>Activity 2<input id="p2" value="Grand Graduation Ceremony"></label><label>Activity 3<textarea id="p3">Football Match: Graduate Students VS S.6 and S.4 Vacists</textarea></label>
+<h2>Who should attend?</h2>
+<label>Category 1<input id="a1" value="S.4 Vacists"></label><label>Category 2<input id="a2" value="S.6 Vacists"></label><label>Category 3<textarea id="a3">Students in Universities, Colleges and other Higher Institutions of Learning.</textarea></label>
+<h2>Venues</h2><label>AGM & Graduation<input id="v1" value="Nyumbani Social Hall"></label><label>Football<input id="v2" value="Rwamwanja Stadium"></label>
+<h2>Images</h2><label>Event photograph<input id="photo" type="file" accept="image/*"></label><label>RSA logo<input id="logo" type="file" accept="image/*"></label>
+<p class="hint">Your actual supplied event photograph and official logo are included. Replace either image if needed.</p>
+<h2>Colours</h2><label>Yellow<input id="yellow" type="color" value="#ffd400"></label><label>Black<input id="black" type="color" value="#111111"></label><label>Red<input id="red" type="color" value="#bd1724"></label><label>Paper<input id="paper" type="color" value="#fffdf7"></label>
+<button id="reset">Reset original content</button>
+</aside><section><div class="previewhead"><b>Live flyer preview</b><span id="status">Ready</span></div><div class="frame"><canvas id="flyer" width="1200" height="1500"></canvas></div><p class="hint center">Portrait 4:5 · Export 2400 × 3000 px · One flyer per image · No AI icons or stock illustrations</p></section></main><script src="app.js"></script></body></html>
